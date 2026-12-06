@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>subgloss</Name>
+  <Repository>ghcr.io/jeffarese/subgloss:latest</Repository>
+  <Registry>https://github.com/jeffarese/subgloss/pkgs/container/subgloss</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/jeffarese/subgloss/issues</Support>
+  <Project>https://github.com/jeffarese/subgloss</Project>
+  <Overview>Improve your English with your own films. subgloss adds extra English subtitle tracks to your Plex, Jellyfin or Emby library with a short hint in your language above the hard words and idioms ("bodes = augurar", "mark my words = créeme"). Three levels (rare, advanced, full), each its own track. Works with text and image (PGS) subtitles, on every client, nothing to install on the TV.</Overview>
+  <Category>MediaServer:Video Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8686]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/jeffarese/subgloss/main/docs/images/icon.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <Config Name="Media" Target="/media" Default="/mnt/user/media" Mode="rw" Description="Your media share. The new subtitle files are written next to each video." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/subgloss" Mode="rw" Description="Settings (subgloss.yml), glossary, state and cached subtitles." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/subgloss</Config>
+  <Config Name="Array disks (read-only, faster)" Target="/mnt" Default="/mnt" Mode="ro" Description="Optional. With SUBGLOSS_READ_THROUGH set, videos are read straight from the array disk instead of the shfs user share: about 3x faster for image subtitles." Type="Path" Display="advanced" Required="false" Mask="false">/mnt</Config>
+  <Config Name="Web UI" Target="8686" Default="8686" Mode="tcp" Description="Status page and Radarr/Sonarr webhook (POST /webhook)." Type="Port" Display="always" Required="true" Mask="false">8686</Config>
+  <Config Name="Native language" Target="SUBGLOSS_NATIVE_LANGUAGE" Default="es-ES" Description="The language of the hints, as a BCP 47 code: es-ES, es-MX, pt-BR, fr-FR, de-DE, it-IT, pl-PL, ja-JP..." Type="Variable" Display="always" Required="true" Mask="false">es-ES</Config>
+  <Config Name="Levels" Target="SUBGLOSS_LEVELS" Default="rare,advanced,full" Description="Which tracks to write: rare (fewest hints), advanced, full (most hints)." Type="Variable" Display="always" Required="true" Mask="false">rare,advanced,full</Config>
+  <Config Name="Library folders" Target="SUBGLOSS_LIBRARY" Default="/media" Description="Comma-separated folders to scan, inside the container." Type="Variable" Display="always" Required="true" Mask="false">/media</Config>
+  <Config Name="Anthropic API key" Target="ANTHROPIC_API_KEY" Default="" Description="For words not yet in the glossary. Leave empty with provider 'none' to use only the bundled glossary." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Model provider" Target="SUBGLOSS_LLM__PROVIDER" Default="anthropic" Description="anthropic, openai (any OpenAI-compatible endpoint such as Ollama), command or none." Type="Variable" Display="advanced" Required="false" Mask="false">anthropic</Config>
+  <Config Name="Model" Target="SUBGLOSS_LLM__MODEL" Default="claude-sonnet-5-5" Description="Model name for the provider." Type="Variable" Display="advanced" Required="false" Mask="false">claude-sonnet-5-5</Config>
+  <Config Name="Read through array disks" Target="SUBGLOSS_READ_THROUGH" Default="" Description="Unraid speed-up, e.g. /media=/mnt/disk*/media (needs the Array disks path above)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Webhook token" Target="SUBGLOSS_SCHEDULE__WEBHOOK_TOKEN" Default="" Description="Recommended: any random text. Radarr/Sonarr then call http://[IP]:8686/webhook?token=THAT_TEXT, and nothing else on the network can queue scans." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Plex URL" Target="SUBGLOSS_PLEX__URL" Default="" Description="Optional: refresh the folder in Plex after writing, e.g. http://192.168.1.10:32400" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Plex token" Target="SUBGLOSS_PLEX__TOKEN" Default="" Description="Optional, with Plex URL." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>

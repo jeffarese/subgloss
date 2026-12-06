@@ -1,0 +1,18 @@
+services:
+  subgloss:
+    image: ghcr.io/jeffarese/subgloss:latest
+    container_name: subgloss
+    restart: unless-stopped
+    # The user that owns your media files (Unraid: 99:100)
+    user: "1000:1000"
+    environment:
+      SUBGLOSS_NATIVE_LANGUAGE: es-ES        # your language: hints are written in it
+      SUBGLOSS_LEVELS: rare,advanced,full    # which tracks to write
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      SUBGLOSS_SCHEDULE__WEBHOOK_TOKEN: ${SUBGLOSS_WEBHOOK_TOKEN:-}   # Radarr/Sonarr add ?token=... to the URL
+    volumes:
+      - ./config:/config                     # subgloss.yml, glossary, state, cached subtitles
+      - /path/to/movies:/media/movies        # mount read-write: the tracks go next to each video
+      - /path/to/tv:/media/tv
+    ports:
+      - "8686:8686"                          # status page and Radarr/Sonarr webhook

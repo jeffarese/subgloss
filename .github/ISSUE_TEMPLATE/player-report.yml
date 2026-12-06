@@ -1,0 +1,25 @@
+name: Player report
+description: Tell us how the hint tracks look in your player
+labels: [players]
+body:
+  - type: input
+    id: player
+    attributes:
+      label: Player and version
+      placeholder: Plex for Android TV 10.x, Jellyfin web 10.10, Infuse 8…
+    validations: {required: true}
+  - type: dropdown
+    id: position
+    attributes:
+      label: With `position: top`, where do the hints appear?
+      options: [At the top (works), Over the dialogue at the bottom, Not shown, Other]
+    validations: {required: true}
+  - type: dropdown
+    id: style
+    attributes:
+      label: Grey italics?
+      options: [Yes, Italic but not grey, Neither, Not sure]
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes or a screenshot
