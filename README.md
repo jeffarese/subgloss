@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/hero.gif" alt="Jack Sparrow in Dead Man's Chest saying 'to save your dolly belle, ol' what's-her-face. Savvy?'. The English line stays at the bottom; at the top, in grey italics, the rare track's hints cycle through Spanish (dolly = muñequita, chica; savvy = ¿entiendes?), French, German, Italian, Portuguese, Japanese and English-only" width="100%">
+  <img src="docs/images/hero.gif" alt="Tia Dalma in her candlelit hut in Dead Man's Chest, saying 'A great sailor until he ran afoul of that which vex all men.' The English line stays at the bottom; at the top, in grey italics, the rare track's hints cycle through Spanish (ran afoul of = topar con; vex = irritar, molestar), French, German, Italian, Portuguese, Japanese and English-only" width="100%">
   <br><sub>The real frame and the real <code>hints-rare</code> track, in seven languages. <i>Pirates of the Caribbean: Dead Man's Chest</i> © Disney.</sub>
 </p>
 
